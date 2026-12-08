@@ -1,0 +1,60 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Login Class Diagram" id="login-class">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="user" value="&lt;b&gt;User&lt;/b&gt;&lt;hr&gt;- id: UUID&lt;br&gt;- fullName: text&lt;br&gt;- username: text&lt;br&gt;- email: text&lt;br&gt;- passwordHash: text&lt;br&gt;- emailVerified: boolean&lt;br&gt;- createdAt: timestamp&lt;hr&gt;+ signUp()&lt;br&gt;+ login()&lt;br&gt;+ logout()&lt;br&gt;+ resetPassword()" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=6;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="400" y="280" width="240" height="230" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="session" value="&lt;b&gt;Session&lt;/b&gt;&lt;hr&gt;- id: UUID&lt;br&gt;- userId: UUID&lt;br&gt;- expiresAt: timestamp&lt;hr&gt;+ create()&lt;br&gt;+ getCurrentUser()&lt;br&gt;+ destroy()" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=6;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="760" y="280" width="220" height="150" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="emailtoken" value="&lt;b&gt;EmailToken&lt;/b&gt;&lt;hr&gt;- token: text&lt;br&gt;- userId: UUID&lt;br&gt;- purpose: verify or reset&lt;br&gt;- expiresAt: timestamp&lt;hr&gt;+ generate()&lt;br&gt;+ validate()" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=6;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="400" y="600" width="240" height="150" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ratelimit" value="&lt;b&gt;AuthRateLimit&lt;/b&gt;&lt;hr&gt;- key: text&lt;br&gt;- attempts: int&lt;br&gt;- resetAt: timestamp&lt;hr&gt;+ check()&lt;br&gt;+ record()" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=6;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="760" y="600" width="220" height="130" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="emailservice" value="&lt;b&gt;EmailService (emails.ts)&lt;/b&gt;&lt;hr&gt;+ sendVerificationEmail()&lt;br&gt;+ sendResetEmail()" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=6;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="600" width="240" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="security" value="&lt;b&gt;Security (security.ts)&lt;/b&gt;&lt;hr&gt;+ hashPassword()&lt;br&gt;+ verifyPassword()&lt;br&gt;+ createToken()" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=6;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="300" width="240" height="110" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="database" value="&lt;b&gt;Database (db.ts)&lt;/b&gt;&lt;hr&gt;+ query()&lt;br&gt;+ connect()" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=6;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="400" y="60" width="240" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e1" value="1 has many" style="endArrow=open;html=1;" edge="1" parent="1" source="user" target="session">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="1 has many" style="endArrow=open;html=1;" edge="1" parent="1" source="user" target="emailtoken">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="uses" style="endArrow=open;dashed=1;html=1;" edge="1" parent="1" source="user" target="security">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="uses" style="endArrow=open;dashed=1;html=1;" edge="1" parent="1" source="emailtoken" target="emailservice">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="stored in" style="endArrow=open;dashed=1;html=1;" edge="1" parent="1" source="user" target="database">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" value="stored in" style="endArrow=open;dashed=1;html=1;" edge="1" parent="1" source="session" target="database">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" value="limits" style="endArrow=open;dashed=1;html=1;" edge="1" parent="1" source="ratelimit" target="user">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
